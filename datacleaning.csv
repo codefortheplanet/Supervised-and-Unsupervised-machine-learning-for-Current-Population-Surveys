@@ -1,0 +1,43 @@
+Column_header,Column_index,Placeholder,True_value,Structural_value,Missing_value,Encoding_ASEC_Header,Categorical,Comment
+age,0,0,X,,,A_AGE,FALSE,
+class of worker,1,NIU,,X,,A_CLSWKR,TRUE,
+detailed industry recode,2,0,,X,,A_DTIND,TRUE,"Too many categories, use target encoding"
+detailed occupation recode,3,0,,X,,A_DTOCC,TRUE,"Too many categories, use target encoding"
+education,4,N/A,,,,A_HGA,TRUE,
+wage per hour,5,0,X,,,A_WGH,FALSE,"Included two decimal points, divide by 100 for the dollar amount "
+enroll in edu inst last wk,6,NIU,,X,,A_HSCOL,TRUE,
+marital stat,7,N/A,,,,A_MARITL,TRUE,
+major industry code,8,NIU,,X,,Custom_MJIND,TRUE,
+major occupation code,9,NIU,,X,,Custom_MJOCC,TRUE,
+race,10,N/A,,,,Custom_RACE,TRUE,
+hispanic origin,11,"nan, Do not know",,,,Custom_HISPANIC,TRUE,
+sex,12,N/A,,,,A_SEX,TRUE,
+member of a labor union,13,NIU,,X,,A_UNMEM,TRUE,
+reason for unemployment,14,NIU,,X,,A_UNTYPE,TRUE,
+full or part time employment stat,15,N/A,,,,A_WKSTAT,TRUE,
+capital gains,16,0,X,,,CAP_VAL,FALSE,
+capital losses,17,0,X,,,CAP_NVAL,FALSE,
+dividends from stocks,18,0,X,,,DIV_VAL,FALSE,
+tax filer stat,19,N/A,,,,FILESTAT,TRUE,
+region of previous residence,20,NIU,,X,X,MIG_REG,TRUE,"Wrong header, should be “Census region”. Filter by age and migration code "
+state of previous residence,21,NIU and ?,,X,X,MIG_ST,TRUE,Filter by age and migration code
+detailed household and family stat,22,N/A,,,,HHDFMX,TRUE,
+detailed household summary in household,23,N/A,,,,HHDREL,TRUE,
+weight,24,N/A,,,,MARSUPWT,FALSE,
+migration code-change in msa,25,"?, Not identifiable",,,X,Custom_MTR,TRUE,
+migration code-change in reg,26,?,,,X,MIG_MTR3,TRUE,
+migration code-move within reg,27,?,,,X,MIG_MTR4,TRUE,Wrong header. This is called “region of previous residence” in the data dictionary. 
+live in this house 1 year ago,28,NIU,,X,X,MIGSAME,TRUE,"Filter by age. Merged categories. Conditional recovered from the category of no by MIG_MTR4, Abroad."
+migration prev res in sunbelt,29,NIU and ?,,X,X,Custom_SUN,TRUE,
+num persons worked for employer,30,0,X,,X,NUMWKRS,FALSE,Filter by class of worker
+family members under 18,31,NIU,,X,X,PARENT,TRUE,"Wrong header, should be “presence of parents”. Filter by age"
+country of birth father,32,?,,,X,PEFNTVTY,TRUE,"No complete country code found from ASEC dictionary, used a shortened label list"
+country of birth mother,33,?,,,X,PEMNTVTY,TRUE,"No complete country code found from ASEC dictionary, used a shortened label list"
+country of birth self,34,?,,,X,PENATVTY,TRUE,"No complete country code found from ASEC dictionary, used a shortened label list"
+citizenship,35,N/A,,,,PRCITSHP,TRUE,
+own business or self employed,36,N/A,,,,HINC_SE,TRUE,
+fill inc questionnaire for veteran's admin,37,NIU,,X,X,,TRUE,"Use as transparency flag for 38, not included in the model"
+veterans benefits,38,0,,X,X,HVET_YN,TRUE,
+weeks worked in year,39,0,X,,X,WKSWORK,FALSE,
+year,40,N/A,,,,H_YEAR,FALSE,
+label,41,N/A,,,,Custom_LABEL,TRUE,
